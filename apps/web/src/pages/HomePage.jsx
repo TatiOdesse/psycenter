@@ -1,3 +1,6 @@
+import { navigationLinks as navLinks } from '@/content/navigation';
+import SiteHeader from '@/components/SiteHeader';
+import NavigationLink from '@/components/NavigationLink';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SiteLogo from '@/components/SiteLogo';
@@ -5,8 +8,6 @@ import { Helmet } from 'react-helmet';
 import { useTranslation } from '@/i18n/useTranslation';
 import TranslatedText from '@/components/TranslatedText';
 import ActionButton from '@/components/ActionButton';
-import LanguageSwitch from '@/components/LanguageSwitch';
-import MobileNavigation from '@/components/MobileNavigation';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbaseClient';
@@ -58,15 +59,7 @@ const REVIEWS = [
   }
 ];
 
-const navLinks = [
-  { label: "home.navHome", href: '/' },
-  { label: 'common.mentalPanaceaBrand', href: '/mental-panacea' },
-  { label: "home.navPracticum", href: '/praktykum' },
-  { label: "home.navTrances", href: '/transy' },
-  { label: "home.navAbout", href: '#about' },
-  { label: 'common.therapyBrand', href: '#services' },
-  { label: "home.navContact", href: '#contact' },
-];
+
 
 const services = [
   {
@@ -140,28 +133,7 @@ function HomePage() {
       <div className="min-h-screen bg-white text-[hsl(var(--foreground))]">
 
         {/* Header */}
-        <header className="sticky top-0 z-50 border-b border-[hsl(var(--border))] bg-white/95 backdrop-blur">
-          <div className="home-header-inner">
-            <div className="home-header-brand">
-              <SiteLogo className="block text-3xl leading-none text-[hsl(var(--foreground))]" />
-              <div className="mt-0.5 text-[8px] tracking-[0.3em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="home.brandTagline" /></div>
-            </div>
-            <nav className="home-header-links" aria-label={t('common.primaryNavigation')}>
-              {navLinks.map((link) => (
-                <a key={link.label} href={link.href} className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--foreground))]">
-                  <TranslatedText translationKey={link.label} />
-                </a>
-              ))}
-            </nav>
-            <div className="home-header-actions">
-              <MobileNavigation links={navLinks} />
-              <LanguageSwitch />
-              <ActionButton asChild variant="outline" size="compact">
-                <Link to="/praktykum"><TranslatedText translationKey="common.getAccess" /></Link>
-              </ActionButton>
-            </div>
-          </div>
-        </header>
+        <SiteHeader />
 
         {/* Hero */}
         <section className="relative min-h-[90dvh] flex items-center justify-center overflow-hidden bg-white">
@@ -287,13 +259,13 @@ function HomePage() {
             <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="home.approachEyebrow" /></p>
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light"><TranslatedText translationKey="home.approachHeading" /></h2>
           </div>
-          <div className="grid gap-px bg-[hsl(var(--border))] border border-[hsl(var(--border))] lg:grid-cols-3">
+          <div className="grid auto-rows-fr gap-px bg-[hsl(var(--border))] border border-[hsl(var(--border))] lg:grid-cols-3">
             {services.map((s) => (
-              <div key={s.num} className="bg-white p-8 lg:p-10">
+              <div key={s.num} className="bg-white p-8 lg:p-10 flex h-full flex-col">
                 <p className="font-display text-5xl text-[hsl(var(--muted-foreground))]/30 mb-4">{s.num}</p>
                 <h3 className="font-display text-xl mb-3"><TranslatedText translationKey={s.title} /></h3>
-                <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-6"><TranslatedText translationKey={s.desc} /></p>
-                <ActionButton variant="link" size="default" type="button" onClick={() => setShowConsult(true)} >
+                <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-6 flex-1"><TranslatedText translationKey={s.desc} /></p>
+                <ActionButton variant="link" size="default" className="mt-auto self-start" type="button" onClick={() => setShowConsult(true)} >
                   <TranslatedText translationKey="home.bookConsultationArrow" />
                 </ActionButton>
               </div>
@@ -512,9 +484,9 @@ function HomePage() {
               </div>
               <nav className="home-footer-nav">
                 {navLinks.map((l) => (
-                  <a key={l.label} href={l.href} className="text-[10px] tracking-[0.18em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">
+                  <NavigationLink key={l.label} href={l.href} className="text-[10px] tracking-[0.18em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">
                     <TranslatedText translationKey={l.label} />
-                  </a>
+                  </NavigationLink>
                 ))}
               </nav>
             <div className="flex flex-col items-center gap-3">

@@ -213,3 +213,22 @@ preserves the Link/anchor element instead of nesting a button inside a link.
 strip inside individual pages. `SiteLogo` is the shared branded link to `/`; pass
 `className` to retain the header or footer typography. Both components use the
 existing router and translation provider, so navigation preserves the language.
+
+## Product-page navigation and details
+
+Home, Mental Panacea, practicum and trance pages reuse `SiteHeader` and the single
+menu list in `src/content/navigation.js`. Home-section links use `/#about`,
+`/#services` and `/#contact`, so they also work from product routes. Existing other
+page headers are unchanged. Active link styles and mobile navigation remain shared.
+
+Practicum steps are an accessible Radix accordion on `/praktykum`; `#structure`
+opens it, including when the hash changes on the current page. The trance collection
+at `/transy#list` uses independently expandable cards. Existing descriptions and
+availability states are retained; no audio player or checkout is simulated.
+
+Catalogs are separate hash-based views: `/praktykum#catalog` renders the catalog
+without the introduction or structure block, and `/transy#list` renders the
+collection without repeating the introduction/free-practice block. Both have an
+explicit Back link to the base product page and support direct entry. Trance cards
+use equal grid rows and flex footers, keeping their outer dimensions consistent
+when descriptions are expanded.

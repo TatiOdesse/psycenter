@@ -1,14 +1,19 @@
+import { ArrowLeft, Wind, Moon, Sun, Heart } from 'lucide-react';
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
+import SiteHeader from '@/components/SiteHeader';
 import React from 'react';
-import { Link } from 'react-router-dom';
-import SiteLogo from '@/components/SiteLogo';
+import { Link, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from '@/i18n/useTranslation';
 import TranslatedText from '@/components/TranslatedText';
 import ActionButton from '@/components/ActionButton';
-import LanguageSwitch from '@/components/LanguageSwitch';
 import { TRANSY } from '@/content/trances';
 
+const tranceIcons = [Wind, Moon, Sun, Heart];
+
 function TransyPage() {
+  const { hash } = useLocation();
+  const isCollectionView = hash === '#list';
   const { t } = useTranslation();
   return (
     <>
@@ -18,58 +23,68 @@ function TransyPage() {
       </Helmet>
       <div className="min-h-screen bg-white text-[hsl(var(--foreground))]">
 
-        <header className="sticky top-0 z-50 border-b border-[hsl(var(--border))] bg-white/95 backdrop-blur">
-          <div className="mx-auto max-w-[1200px] px-6 py-5 flex items-center justify-between">
-            <SiteLogo className="text-2xl" />
-            <nav className="hidden items-center gap-6 lg:flex">
-              <a href="#free" className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="trances.link" /></a>
-              <a href="#list" className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="trances.link2" /></a>
-              <Link to="/praktykum" className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="trances.link3" /></Link>
-            </nav>
-            <div className="flex items-center gap-6">
-              <LanguageSwitch />
-              <Link to="/" className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="common.backHome" /></Link>
+        <SiteHeader />
+
+        {!isCollectionView && (
+          <section className="mx-auto max-w-[880px] px-6 py-20 lg:py-24 text-center">
+            <p className="text-[10px] tracking-[0.35em] text-[hsl(var(--muted-foreground))] mb-4">PSY.THERAPY</p>
+            <h1 className="font-display text-[clamp(2.4rem,5.5vw,4rem)] font-light leading-[1.1] tracking-tight"><TranslatedText translationKey="trances.heading" /><br/><em><TranslatedText translationKey="trances.emphasis" /></em>
+            </h1>
+            <p className="mt-6 text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[620px] mx-auto"><TranslatedText translationKey="trances.paragraph" /></p>
+            <div className="collection-actions mt-8">
+              <ActionButton asChild variant="outline" size="default"><a href="#free" ><TranslatedText translationKey="trances.link" /></a></ActionButton>
+              <ActionButton asChild variant="link"><Link to="/transy#list"><TranslatedText translationKey="trances.viewCollection" /></Link></ActionButton>
             </div>
-          </div>
-        </header>
+          </section>
+        )}
 
-        <section className="mx-auto max-w-[880px] px-6 py-20 lg:py-24 text-center">
-          <p className="text-[10px] tracking-[0.35em] text-[hsl(var(--muted-foreground))] mb-4">PSY.THERAPY</p>
-          <h1 className="font-display text-[clamp(2.4rem,5.5vw,4rem)] font-light leading-[1.1] tracking-tight"><TranslatedText translationKey="trances.heading" /><br/><em><TranslatedText translationKey="trances.emphasis" /></em>
-          </h1>
-          <p className="mt-6 text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[620px] mx-auto"><TranslatedText translationKey="trances.paragraph" /></p>
-          <div className="mt-8">
-            <ActionButton asChild variant="outline" size="default"><a href="#free" ><TranslatedText translationKey="trances.link" /></a></ActionButton>
-          </div>
-        </section>
+        {!isCollectionView && (
+          <section id="free" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--secondary))] py-20 lg:py-24">
+            <div className="mx-auto max-w-[680px] px-6 text-center">
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="trances.paragraph2" /></p>
+              <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-light mb-5"><TranslatedText translationKey="trances.sectionHeading" /></h2>
+              <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-8"><TranslatedText translationKey="trances.paragraph3" /></p>
+              <span className="inline-block border border-[hsl(var(--border))] px-10 py-3.5 text-[11px] tracking-[0.25em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="common.comingSoon" /></span>
+            </div>
+          </section>
+        )}
 
-        <section id="free" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--secondary))] py-20 lg:py-24">
-          <div className="mx-auto max-w-[680px] px-6 text-center">
-            <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="trances.paragraph2" /></p>
-            <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-light mb-5"><TranslatedText translationKey="trances.sectionHeading" /></h2>
-            <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-8"><TranslatedText translationKey="trances.paragraph3" /></p>
-            <span className="inline-block border border-[hsl(var(--border))] px-10 py-3.5 text-[11px] tracking-[0.25em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="common.comingSoon" /></span>
-          </div>
-        </section>
-
-        <section id="list" className="border-t border-[hsl(var(--border))] mx-auto max-w-[1200px] px-6 py-20 lg:py-24">
-          <div className="text-center mb-12">
-            <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="trances.paragraph4" /></p>
-            <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-light"><TranslatedText translationKey="trances.sectionHeading2" /></h2>
-          </div>
-          <div className="grid gap-px bg-[hsl(var(--border))] border border-[hsl(var(--border))] md:grid-cols-2">
-            {TRANSY.map((x) => (
-              <div key={x.t} className="bg-white p-8 flex flex-col">
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <h3 className="font-display text-lg leading-snug"><TranslatedText translationKey={x.t} /></h3>
-                  <span className="shrink-0 text-[9px] tracking-[0.15em] px-2 py-1 border border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="common.comingSoon" /></span>
-                </div>
-                <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey={x.d} /></p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-8 text-center text-xs text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="trances.paragraph5" /></p>
-        </section>
+        {isCollectionView && (
+          <section id="list" className="border-t border-[hsl(var(--border))] mx-auto max-w-[1200px] px-6 py-20 lg:py-24">
+            <div className="catalog-view-back">
+              <ActionButton asChild variant="link" size="compact">
+                <Link to="/transy"><ArrowLeft aria-hidden="true" /><TranslatedText translationKey="common.back" /></Link>
+              </ActionButton>
+            </div>
+            <div className="text-center mb-12">
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="trances.paragraph4" /></p>
+              <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-light"><TranslatedText translationKey="trances.sectionHeading2" /></h2>
+            </div>
+            <Accordion type="multiple" defaultValue={[TRANSY[0].t]} className="trance-collection">
+              {TRANSY.map((trance, index) => {
+                const Icon = tranceIcons[index % tranceIcons.length];
+                return (
+                  <AccordionItem key={trance.t} value={trance.t} className="trance-card">
+                    <div className="trance-card__topline">
+                      <span className="trance-card__icon" aria-hidden="true"><Icon /></span>
+                      <span className="trance-card__status"><TranslatedText translationKey="common.comingSoon" /></span>
+                    </div>
+                    <AccordionTrigger className="trance-card__trigger">
+                      <span className="trance-card__title"><TranslatedText translationKey={trance.t} /></span>
+                    </AccordionTrigger>
+                    <AccordionContent className="trance-card__content">
+                      <p><TranslatedText translationKey={trance.d} /></p>
+                    </AccordionContent>
+                    <div className="trance-card__footer">
+                      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <span><TranslatedText translationKey="trances.practiceDetails" /></span>
+                    </div>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </section>
+        )}
 
         <section className="border-t border-[hsl(var(--border))] py-20 lg:py-24">
           <div className="mx-auto max-w-[680px] px-6 text-center">

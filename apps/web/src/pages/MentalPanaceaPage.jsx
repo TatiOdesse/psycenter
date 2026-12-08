@@ -1,11 +1,10 @@
+import SiteHeader from '@/components/SiteHeader';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import SiteLogo from '@/components/SiteLogo';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from '@/i18n/useTranslation';
 import TranslatedText from '@/components/TranslatedText';
 import ActionButton from '@/components/ActionButton';
-import LanguageSwitch from '@/components/LanguageSwitch';
 
 function MentalPanaceaPage() {
   const { t } = useTranslation();
@@ -53,15 +52,7 @@ function MentalPanaceaPage() {
       </Helmet>
       <div className="min-h-screen bg-white text-[hsl(var(--foreground))]">
 
-        <header className="sticky top-0 z-50 border-b border-[hsl(var(--border))] bg-white/95 backdrop-blur">
-          <div className="mx-auto max-w-[1200px] px-6 py-5 flex items-center justify-between">
-            <SiteLogo className="text-2xl" />
-            <div className="flex items-center gap-6">
-              <LanguageSwitch className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors" />
-              <Link to="/" className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="common.backHome" /></Link>
-            </div>
-          </div>
-        </header>
+        <SiteHeader />
 
         <section className="mx-auto max-w-[820px] px-6 pt-20 pb-16 lg:pt-28 text-center">
           <p className="text-[10px] tracking-[0.35em] text-[hsl(var(--muted-foreground))] mb-7">MENTAL PANACEA</p>

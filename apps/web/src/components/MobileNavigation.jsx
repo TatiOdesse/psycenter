@@ -1,3 +1,4 @@
+import NavigationLink from '@/components/NavigationLink';
 import React, { useEffect, useRef, useState } from 'react';
 import ActionButton from '@/components/ActionButton';
 import TranslatedText from '@/components/TranslatedText';
@@ -48,9 +49,9 @@ export default function MobileNavigation({ links }) {
         aria-label={t('common.primaryNavigation')} aria-hidden={!isOpen}
         inert={isOpen ? undefined : ''}>
         {links.map((link) => (
-          <a key={link.label} href={link.href} onClick={() => setOpen(false)}>
+          <NavigationLink key={link.label} href={link.href} onClick={() => setOpen(false)}>
             <TranslatedText translationKey={link.label} />
-          </a>
+          </NavigationLink>
         ))}
       </nav>
     </div>
