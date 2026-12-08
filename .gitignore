@@ -19,3 +19,11 @@ playwright-report/
 test-results/
 coverage/
 *.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Deferred local work (not part of deployment)
+/.local/

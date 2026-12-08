@@ -52,7 +52,7 @@ Requirements: Node.js 22 and [Bun](https://bun.sh). For the backend you also nee
 
 ```bash
 bun install          # or: npm run setup
-npm run dev          # runs the web app and PocketBase together
+npm run dev:local    # runs the web app and local PocketBase together
 ```
 
 The web app starts on http://localhost:3000.
@@ -67,14 +67,16 @@ npm run dev --prefix apps/web
 
 ```bash
 npm run build        # outputs to dist/apps/web
-npm run start        # previews the production build
+npm run start        # original Hostinger backend entry point
+npm run start:local  # local preview + local backend (after build)
 npm run lint
 ```
 
 ## Environment variables
 
 No `.env` file is committed. The variables below are read by the PocketBase app and by
-the platform plugins; all of them are optional for running the front-end locally.
+the platform plugins; all of them are optional for running the front-end alone. The local backend launcher
+generates the required superuser credentials and encryption key in `.env.local`.
 
 ```
 PB_SUPERUSER_EMAIL=
@@ -105,3 +107,35 @@ ECOMMERCE_META_PIXEL_ID=
   initialised locally before the forms can be tested end to end.
 - Page content is bilingual and hard-coded in the components (Ukrainian source strings
   with Russian translations next to them), there is no i18n library.
+
+## Local PocketBase
+
+Use the version in `apps/pocketbase/.pocketbase-version` (currently 0.42.3).
+Download the matching macOS/Linux executable from https://pocketbase.io/docs/,
+place it at `apps/pocketbase/pocketbase`, and make it executable (`chmod +x`).
+The binary, database and `.env.local` files are excluded from Git.
+
+`npm run dev:local` starts Vite and the local backend. The backend launcher generates
+`apps/pocketbase/.env.local` on first run with a local superuser email, random
+password and encryption key. Read that file locally to sign in; keep it private
+and retain it alongside your local database. No production credentials are needed.
+Set `PSYCENTER_LOCAL_API=http://127.0.0.1:8090` in `apps/web/.env.local` to enable
+the frontend API proxy (also used by preview). Do not set it on Hostinger.
+
+- Site: http://localhost:3000
+- Local database admin: http://127.0.0.1:8090/_/
+- Local backend only: `npm run dev:backend:local`
+- Frontend only: `npm run dev:web`
+- Apply local migrations without serving: `npm run migrations:local --prefix apps/pocketbase`
+- Production build and local preview: `npm run build`, then `npm run start:local`
+- Preview only (requires an already running backend for forms): `npm run preview`
+- Original Hostinger commands: `npm run dev` and `npm run start` (unchanged)
+
+Local bootstrap overrides the platform app URL and hides no dashboard controls.
+Existing records from the hosted site are not copied. Outgoing email still needs
+separate SMTP configuration; the Hostinger mail service is not configured locally.
+
+The local setup does not change application forms or the shared database schema.
+The existing email-only subscription/name requirement and contact message field
+mismatch remain pending a comparison with the hosted schema. Local startup and
+API connectivity do not mean these existing form issues are fixed.

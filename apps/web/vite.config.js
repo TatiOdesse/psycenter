@@ -1,6 +1,7 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { createLogger, defineConfig, version as viteVersion } from 'vite';
+import { createLogger, defineConfig, loadEnv, version as viteVersion } from 'vite';
 import inlineEditPlugin from './plugins/visual-editor/vite-plugin-react-inline-editor.js';
 import editModeDevPlugin from './plugins/visual-editor/vite-plugin-edit-mode.js';
 import { ALLOWED_PARENT_ORIGINS } from './plugins/visual-editor/utils/parent-frame.js';
@@ -11,6 +12,9 @@ import sessionJournalPlugin from './plugins/session-journal/vite-plugin-session-
 import ecommerceTrackingPlugin from './plugins/ecommerce-tracking/vite-plugin-ecommerce-tracking.js';
 
 import { existsSync } from 'node:fs';
+
+const localEnv = loadEnv(process.env.NODE_ENV === 'production' ? 'production' : 'development', fileURLToPath(new URL('.', import.meta.url)), 'PSYCENTER_');
+const localApi = process.env.PSYCENTER_LOCAL_API || localEnv.PSYCENTER_LOCAL_API;
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -466,7 +470,24 @@ export default defineConfig({
 		domainCheckoutDevPlugin,
 		ecommerceTrackingPlugin(),
 	],
+	// Hostinger supplies its own API routing; local runs opt in through an env file.
+	preview: {
+		proxy: localApi ? {
+			'/hcgi/platform': {
+				target: localApi,
+				changeOrigin: true,
+				rewrite: (url) => url.replace(/^\/hcgi\/platform/, ''),
+			},
+		} : undefined,
+	},
 	server: {
+		proxy: localApi ? {
+			'/hcgi/platform': {
+				target: localApi,
+				changeOrigin: true,
+				rewrite: (url) => url.replace(/^\/hcgi\/platform/, ''),
+			},
+		} : undefined,
 		port: 3000,
 		cors: { origin: AllowedEditorOrigins },
 		headers: {
