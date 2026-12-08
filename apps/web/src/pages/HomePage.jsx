@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from '@/i18n/useTranslation';
+import TranslatedText from '@/components/TranslatedText';
+import ActionButton from '@/components/ActionButton';
 import LanguageSwitch from '@/components/LanguageSwitch';
 import { motion } from 'framer-motion';
-import { Check, Loader2 } from 'lucide-react';
+import { Check } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbaseClient';
 import { products } from '@/content/products';
 
@@ -137,39 +139,29 @@ function HomePage() {
 
         {/* Top Bar */}
         <div className="border-b border-[hsl(var(--border))] bg-white py-2 text-center text-[10px] tracking-[0.25em] text-[hsl(var(--muted-foreground))]">
-          {t("common.tagline")}
+          <TranslatedText translationKey="common.tagline" />
         </div>
 
         {/* Header */}
         <header className="sticky top-0 z-50 border-b border-[hsl(var(--border))] bg-white/95 backdrop-blur">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-3">
-            {/* Left nav */}
-            <nav className="hidden items-center gap-6 lg:flex">
-              {navLinks.slice(0, 3).map((l) => (
-                <a key={t(l.label)} href={l.href} className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--foreground))]">
-                  {t(l.label)}
+          <div className="home-header-inner">
+            <div className="home-header-brand">
+              <div className="font-script text-3xl leading-none text-[hsl(var(--foreground))]">PSYcenter</div>
+              <div className="mt-0.5 text-[8px] tracking-[0.3em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="home.brandTagline" /></div>
+            </div>
+            <nav className="home-header-links" aria-label={t('common.primaryNavigation')}>
+              {navLinks.map((link) => (
+                <a key={link.label} href={link.href} className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--foreground))]">
+                  <TranslatedText translationKey={link.label} />
                 </a>
               ))}
             </nav>
-            {/* Brand center */}
-            <div className="text-center">
-              <div className="font-script text-3xl leading-none text-[hsl(var(--foreground))]">PSYcenter</div>
-              <div className="mt-0.5 text-[8px] tracking-[0.3em] text-[hsl(var(--muted-foreground))]">{t("home.brandTagline")}</div>
+            <div className="home-header-actions">
+              <LanguageSwitch />
+              <ActionButton asChild variant="outline" size="compact">
+                <Link to="/praktykum"><TranslatedText translationKey="common.getAccess" /></Link>
+              </ActionButton>
             </div>
-            {/* Right nav */}
-            <nav className="flex items-center justify-end gap-4">
-              <div className="hidden items-center gap-6 lg:flex">
-                {navLinks.slice(3).map((l) => (
-                  <a key={t(l.label)} href={l.href} className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] transition-colors hover:text-[hsl(var(--foreground))]">
-                    {t(l.label)}
-                  </a>
-                ))}
-              </div>
-              <LanguageSwitch className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors" />
-              <Link to="/praktykum" className="border border-[hsl(var(--foreground))] px-5 py-2 text-[10px] tracking-[0.2em] transition-all hover:bg-[hsl(var(--foreground))] hover:text-white">
-                {t("common.getAccess")}
-              </Link>
-            </nav>
           </div>
         </header>
 
@@ -181,22 +173,22 @@ function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="relative z-10 text-center px-6"
+            className="home-hero-content relative z-10 text-center px-6"
           >
             <p className="text-[10px] tracking-[0.35em] text-[hsl(var(--muted-foreground))] mb-4">PSYCENTER</p>
             <h1 className="font-display text-[clamp(3rem,8vw,6rem)] font-light leading-[1.05] tracking-tight text-[hsl(var(--foreground))]">
               Mental<br/><em>Panacea</em>
             </h1>
-            <p className="mt-5 text-sm tracking-widest text-[hsl(var(--muted-foreground))]">
-              {t("home.heroDescription")}
+            <p className="home-hero-description mt-5 text-sm tracking-widest text-[hsl(var(--muted-foreground))]">
+              <TranslatedText translationKey="home.heroDescription" />
             </p>
-            <div className="mt-8 flex items-center justify-center gap-6">
-              <Link to="/mental-panacea" className="border border-[hsl(var(--foreground))] px-8 py-3 text-[11px] tracking-[0.25em] transition-all hover:bg-[hsl(var(--foreground))] hover:text-white">
-                {t("home.learnAboutProgram")}
-              </Link>
-              <button type="button" onClick={() => setShowConsult(true)} className="text-[11px] tracking-[0.25em] text-[hsl(var(--muted-foreground))] border-b border-current pb-0.5 hover:text-[hsl(var(--foreground))] transition-colors">
-                {t("home.bookConsultation")}
-              </button>
+            <div className="home-hero-actions mt-8">
+              <ActionButton asChild variant="outline" size="default"><Link to="/mental-panacea" >
+                <TranslatedText translationKey="home.learnAboutProgram" />
+              </Link></ActionButton>
+              <ActionButton variant="link" size="default" type="button" onClick={() => setShowConsult(true)} >
+                <TranslatedText translationKey="home.bookConsultation" />
+              </ActionButton>
             </div>
           </motion.div>
         </section>
@@ -207,32 +199,32 @@ function HomePage() {
             <div className="relative">
               <img src={IMG_ABOUT} alt={t("home.portraitAlt")} className="w-full h-auto" />
               <div className="absolute -bottom-4 -left-4 max-w-[60%] border border-[hsl(var(--border))] bg-white px-5 py-4 hidden lg:block">
-                <p className="font-script text-2xl">{t("common.author")}</p>
-                <p className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] mt-0.5">{t("home.aboutCredentials")}</p>
+                <p className="font-script text-2xl"><TranslatedText translationKey="common.author" /></p>
+                <p className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] mt-0.5"><TranslatedText translationKey="home.aboutCredentials" /></p>
               </div>
             </div>
             <div className="lg:pl-8">
-              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-4">{t("home.navAbout")}</p>
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-4"><TranslatedText translationKey="home.navAbout" /></p>
               <h2 className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-light leading-[1.1] mb-6">
-                {t("home.aboutGreeting")} <em>{t("home.authorFirstName")}</em>
+                <TranslatedText translationKey="home.aboutGreeting" /> <em><TranslatedText translationKey="home.authorFirstName" /></em>
               </h2>
               <div className="space-y-4 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
-                <p>{t("home.aboutIntroduction")}</p>
-                <p>{t("home.aboutFounder")}</p>
-                <p>{t("home.aboutMethod")}</p>
-                <p>{t("home.aboutPersonalApproach")}</p>
-                <p>{t("home.aboutResults")}</p>
+                <p><TranslatedText translationKey="home.aboutIntroduction" /></p>
+                <p><TranslatedText translationKey="home.aboutFounder" /></p>
+                <p><TranslatedText translationKey="home.aboutMethod" /></p>
+                <p><TranslatedText translationKey="home.aboutPersonalApproach" /></p>
+                <p><TranslatedText translationKey="home.aboutResults" /></p>
                 <blockquote className="border-l-2 border-[hsl(var(--accent))] pl-5 italic font-display text-base text-[hsl(var(--foreground))]">
-                  {t("home.bodyQuote")}
+                  <TranslatedText translationKey="home.bodyQuote" />
                 </blockquote>
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-6">
-                <button type="button" onClick={() => setShowConsult(true)} className="inline-block border border-[hsl(var(--foreground))] px-9 py-3.5 text-[10px] tracking-[0.25em] hover:bg-[hsl(var(--foreground))] hover:text-white transition-colors">
-                  {t("home.bookConsultationArrow")}
-                </button>
-                <Link to="/about" className="text-[10px] tracking-[0.2em] border-b border-current pb-0.5 hover:text-[hsl(var(--muted-foreground))] transition-colors">
-                  {t("home.readAboutAuthor")}
-                </Link>
+                <ActionButton variant="outline" size="default" type="button" onClick={() => setShowConsult(true)} >
+                  <TranslatedText translationKey="home.bookConsultationArrow" />
+                </ActionButton>
+                <ActionButton asChild variant="link" size="default"><Link to="/about" >
+                  <TranslatedText translationKey="home.readAboutAuthor" />
+                </Link></ActionButton>
               </div>
             </div>
           </div>
@@ -242,18 +234,18 @@ function HomePage() {
         <section className="border-t border-[hsl(var(--border))]">
           <div className="mx-auto max-w-[1200px] px-6 py-20 lg:py-28">
             <div className="text-center mb-14">
-              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3">{t("home.servicesEyebrow")}</p>
-              <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light">{t("home.servicesHeading")}</h2>
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="home.servicesEyebrow" /></p>
+              <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light"><TranslatedText translationKey="home.servicesHeading" /></h2>
             </div>
             <div className="grid gap-8 sm:grid-cols-3">
               {products.map((p) => (
-                <a key={t(p.title)} href={p.href} onClick={p.consult ? ((e) => { e.preventDefault(); setShowConsult(true); }) : undefined} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined} className={"group block cursor-pointer " + (p.consult ? "sm:col-start-2" : "")}>
+                <a key={p.title} href={p.href} onClick={p.consult ? ((e) => { e.preventDefault(); setShowConsult(true); }) : undefined} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined} className={"group block cursor-pointer " + (p.consult ? "sm:col-start-2" : "")}>
                   <div className="overflow-hidden aspect-square">
                     <img src={p.img} alt={t(p.title)} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <div className="mt-4 text-center">
-                    <h3 className="font-display text-lg mt-1">{t(p.title)}</h3>
-                    <p className="text-sm text-[hsl(var(--muted-foreground))] mt-1">{t(p.price)}</p>
+                    <h3 className="font-display text-lg mt-1"><TranslatedText translationKey={p.title} /></h3>
+                    <p className="text-sm text-[hsl(var(--muted-foreground))] mt-1"><TranslatedText translationKey={p.price} /></p>
                   </div>
                 </a>
               ))}
@@ -264,48 +256,48 @@ function HomePage() {
         {/* Email signup strip */}
         <div className="border-y border-[hsl(var(--border))] bg-[hsl(var(--secondary))] py-10">
           <div className="mx-auto max-w-[700px] px-6 text-center">
-            <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-2">{t("home.newsletterHeading")}</p>
-            <p className="text-sm text-[hsl(var(--muted-foreground))] mb-6">{t("home.newsletterDescription")}</p>
+            <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-2"><TranslatedText translationKey="home.newsletterHeading" /></p>
+            <p className="text-sm text-[hsl(var(--muted-foreground))] mb-6"><TranslatedText translationKey="home.newsletterDescription" /></p>
             {state === 'done' ? (
-              <div className="flex items-center justify-center gap-2 text-sm"><Check size={16} className="text-[hsl(var(--foreground))]" /> {t("home.newsletterSuccess")}</div>
+              <div className="flex items-center justify-center gap-2 text-sm"><Check size={16} className="text-[hsl(var(--foreground))]" /> <TranslatedText translationKey="home.newsletterSuccess" /></div>
             ) : (
               <form onSubmit={submitLead} className="mx-auto w-full max-w-[380px]">
                 <input required type="email" placeholder="Email" value={form.email}
                   onChange={(ev) => setForm({ ...form, email: ev.target.value })}
                   className="w-full border border-[hsl(var(--border))] bg-white px-5 py-3.5 text-sm text-center outline-none focus:border-[hsl(var(--foreground))] transition-colors" />
-                <button type="submit" disabled={state === 'loading' || !agreeSub}
-                  className="w-full border border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-8 py-3.5 text-[10px] tracking-[0.25em] text-white transition-opacity hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-3">
-                  {state === 'loading' && <Loader2 className="h-3 w-3 animate-spin" />}{t("home.subscribe")}
-                </button>
+                <ActionButton variant="primary" size="default" className="w-full mt-3" loading={state === 'loading'} type="submit" disabled={state === 'loading' || !agreeSub}
+                  >
+                  <TranslatedText translationKey="home.subscribe" />
+                </ActionButton>
                 <label className="mt-5 flex items-start justify-center gap-2.5 cursor-pointer">
                   <input type="checkbox" checked={agreeSub} onChange={(ev) => setAgreeSub(ev.target.checked)}
                     className="mt-[3px] h-3 w-3 shrink-0 accent-[hsl(var(--foreground))]" />
                   <span className="text-[10px] leading-[1.6] text-left text-[hsl(var(--muted-foreground))]">
-                    {t("home.newsletterConsent")}{" "}
-                    <Link to="/privacy" className="border-b border-current">{t("home.privacyPolicyLink")}</Link>.
+                    <TranslatedText translationKey="home.newsletterConsent" />{" "}
+                    <Link to="/privacy" className="border-b border-current"><TranslatedText translationKey="home.privacyPolicyLink" /></Link>.
                   </span>
                 </label>
               </form>
             )}
-            {error && <p className="mt-2 text-xs text-red-500">{t(error)}</p>}
+            {error && <p className="mt-2 text-xs text-red-500"><TranslatedText translationKey={error} /></p>}
           </div>
         </div>
 
         {/* Services / Modules */}
         <section id="services" className="mx-auto max-w-[1200px] px-6 py-20 lg:py-28">
           <div className="text-center mb-14">
-            <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3">{t("home.approachEyebrow")}</p>
-            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light">{t("home.approachHeading")}</h2>
+            <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="home.approachEyebrow" /></p>
+            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light"><TranslatedText translationKey="home.approachHeading" /></h2>
           </div>
           <div className="grid gap-px bg-[hsl(var(--border))] border border-[hsl(var(--border))] lg:grid-cols-3">
             {services.map((s) => (
               <div key={s.num} className="bg-white p-8 lg:p-10">
                 <p className="font-display text-5xl text-[hsl(var(--muted-foreground))]/30 mb-4">{s.num}</p>
-                <h3 className="font-display text-xl mb-3">{t(s.title)}</h3>
-                <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-6">{t(s.desc)}</p>
-                <button type="button" onClick={() => setShowConsult(true)} className="text-[10px] tracking-[0.2em] border-b border-current pb-0.5 hover:text-[hsl(var(--muted-foreground))] transition-colors">
-                  {t("home.bookConsultationArrow")}
-                </button>
+                <h3 className="font-display text-xl mb-3"><TranslatedText translationKey={s.title} /></h3>
+                <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-6"><TranslatedText translationKey={s.desc} /></p>
+                <ActionButton variant="link" size="default" type="button" onClick={() => setShowConsult(true)} >
+                  <TranslatedText translationKey="home.bookConsultationArrow" />
+                </ActionButton>
               </div>
             ))}
           </div>
@@ -315,8 +307,8 @@ function HomePage() {
         <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--secondary))]">
           <div className="mx-auto max-w-[1200px] px-6 py-20 lg:py-28">
             <div className="text-center mb-14">
-              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3">{t("home.articlesEyebrow")}</p>
-              <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light">{t("home.articlesHeading")}</h2>
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="home.articlesEyebrow" /></p>
+              <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light"><TranslatedText translationKey="home.articlesHeading" /></h2>
             </div>
             <div className="grid gap-8 lg:grid-cols-3">
               {posts.map((p) => {
@@ -330,17 +322,17 @@ function HomePage() {
                   >
                     <img src={p.img} alt={t(p.title)} className="w-full aspect-[4/3] object-cover" />
                     <div className="p-6">
-                      <h3 className="font-display text-xl mb-2">{t(p.title)}</h3>
-                      <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-4">{t(p.excerpt)}</p>
+                      <h3 className="font-display text-xl mb-2"><TranslatedText translationKey={p.title} /></h3>
+                      <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-4"><TranslatedText translationKey={p.excerpt} /></p>
                       {p.href && (
-                        <span className="text-[10px] tracking-[0.2em] border-b border-current pb-0.5">{t("home.readArticle")}</span>
+                        <span className="text-[10px] tracking-[0.2em] border-b border-current pb-0.5"><TranslatedText translationKey="home.readArticle" /></span>
                       )}
                     </div>
                   </motion.article>
                 );
                 return p.href
-                  ? <Link key={t(p.title)} to={p.href} className="block">{Card}</Link>
-                  : <div key={t(p.title)}>{Card}</div>;
+                  ? <Link key={p.title} to={p.href} className="block">{Card}</Link>
+                  : <div key={p.title}>{Card}</div>;
               })}
             </div>
           </div>
@@ -350,10 +342,10 @@ function HomePage() {
         <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--secondary))]/30">
           <div className="mx-auto max-w-[1200px] px-6 py-24 lg:py-32">
             <div className="text-center mb-16">
-              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-4">{t("home.reviewsEyebrow")}</p>
-              <h2 className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-light leading-[1.1]">{t("home.reviewsHeading")}</h2>
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-4"><TranslatedText translationKey="home.reviewsEyebrow" /></p>
+              <h2 className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-light leading-[1.1]"><TranslatedText translationKey="home.reviewsHeading" /></h2>
               <p className="mt-5 text-sm text-[hsl(var(--muted-foreground))] max-w-xl mx-auto leading-relaxed">
-                {t("home.reviewsDescription")}
+                <TranslatedText translationKey="home.reviewsDescription" />
               </p>
             </div>
 
@@ -367,11 +359,11 @@ function HomePage() {
             >
               <span aria-hidden className="font-display absolute left-6 top-1 text-[7rem] leading-none text-[hsl(var(--border))] select-none">&ldquo;</span>
               <blockquote className="relative font-display text-[clamp(1.15rem,2.1vw,1.7rem)] font-light leading-[1.55] max-w-3xl mx-auto">
-                {t(REVIEWS[0].textKey)}
+                <TranslatedText translationKey={REVIEWS[0].textKey} />
               </blockquote>
               <figcaption className="mt-9 flex flex-col items-center gap-3">
-                <span className="text-[10px] tracking-[0.25em] text-[hsl(var(--muted-foreground))]">{t(REVIEWS[0].tagKey)}</span>
-                <span className="text-[10px] tracking-[0.2em] border-b border-current pb-0.5">{t("home.readFullReview")}</span>
+                <span className="text-[10px] tracking-[0.25em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey={REVIEWS[0].tagKey} /></span>
+                <span className="text-[10px] tracking-[0.2em] border-b border-current pb-0.5"><TranslatedText translationKey="home.readFullReview" /></span>
               </figcaption>
             </motion.figure>
 
@@ -387,11 +379,11 @@ function HomePage() {
                   className={"bg-white border border-[hsl(var(--border))] p-9 flex flex-col transition-colors " + (r.fullTextKey ? "cursor-pointer hover:border-[hsl(var(--foreground))]/30" : "")}
                 >
                   <blockquote className="font-display text-[1.02rem] font-light leading-[1.65] flex-1">
-                    {t(r.textKey)}
+                    <TranslatedText translationKey={r.textKey} />
                   </blockquote>
-                  <figcaption className="mt-7 pt-5 border-t border-[hsl(var(--border))] flex items-center justify-between gap-3">
-                    <span className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]">{t(r.tagKey)}</span>
-                    {r.fullTextKey && <span className="text-[10px] tracking-[0.2em] whitespace-nowrap border-b border-current pb-0.5">{t("home.readMoreReview")}</span>}
+                  <figcaption className="mt-7 pt-5 border-t border-[hsl(var(--border))] grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                    <span className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey={r.tagKey} /></span>
+                    {r.fullTextKey && <span className="text-[10px] tracking-[0.2em] whitespace-nowrap border-b border-current pb-0.5"><TranslatedText translationKey="home.readMoreReview" /></span>}
                   </figcaption>
                 </motion.figure>
               ))}
@@ -403,43 +395,43 @@ function HomePage() {
         <section id="contact" className="mx-auto max-w-[1200px] px-6 py-20 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
             <div>
-              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-4">{t("home.navContact")}</p>
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-4"><TranslatedText translationKey="home.navContact" /></p>
               <h2 className="font-display text-[clamp(2.5rem,5vw,4rem)] font-light leading-[1.05] mb-6">
-                {t("home.contactHeading")}<br/><em>{t("home.contactHeadingAccent")}</em>
+                <TranslatedText translationKey="home.contactHeading" /><br/><em><TranslatedText translationKey="home.contactHeadingAccent" /></em>
               </h2>
               <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-4">
-                {t("home.contactDescription")}
+                <TranslatedText translationKey="home.contactDescription" />
               </p>
-              <a href="https://t.me/PSYcenterinfoBOT" target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-[hsl(var(--muted-foreground))] border-b border-current pb-0.5 hover:text-[hsl(var(--foreground))] transition-colors">{t("home.writeTelegram")}</a>
+              <ActionButton asChild variant="link" size="default"><a href="https://t.me/PSYcenterinfoBOT" target="_blank" rel="noopener noreferrer" ><TranslatedText translationKey="home.writeTelegram" /></a></ActionButton>
             </div>
             <div>
               {contactState === 'done' ? (
                 <div className="flex items-center gap-3 border border-[hsl(var(--border))] p-6 text-sm">
-                  <Check size={16} />{t("home.contactSuccess")}</div>
+                  <Check size={16} /><TranslatedText translationKey="home.contactSuccess" /></div>
               ) : (
                 <form onSubmit={submitContact} className="space-y-5">
                   <div>
-                    <label className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]">{t("home.contactNameLabel")}</label>
+                    <label className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="home.contactNameLabel" /></label>
                     <input required value={contactForm.name} onChange={e => setContactForm({...contactForm, name: e.target.value})}
                       className={inp + ' mt-2'} placeholder={t("home.contactNamePlaceholder")} />
                   </div>
                   <div>
-                    <label className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]">{t("home.contactEmailLabel")}</label>
+                    <label className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="home.contactEmailLabel" /></label>
                     <input required type="email" value={contactForm.email} onChange={e => setContactForm({...contactForm, email: e.target.value})}
                       className={inp + ' mt-2'} placeholder="maria@email.com" />
                   </div>
                   <div>
-                    <label className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]">{t("home.contactMessageLabel")}</label>
+                    <label className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="home.contactMessageLabel" /></label>
                     <textarea rows={4} value={contactForm.message} onChange={e => setContactForm({...contactForm, message: e.target.value})}
                       className={inp + ' mt-2 resize-none'} placeholder={t("home.contactMessagePlaceholder")} />
                   </div>
-                  <button type="submit" disabled={contactState === 'loading'}
-                    className="border border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-8 py-3 text-[10px] tracking-[0.25em] text-white transition-all hover:bg-white hover:text-[hsl(var(--foreground))] disabled:opacity-50 flex items-center gap-2">
-                    {contactState === 'loading' && <Loader2 size={14} className="animate-spin" />}{t("common.send")}
-                  </button>
+                  <ActionButton variant="primary" size="default" loading={contactState === 'loading'} type="submit" disabled={contactState === 'loading'}
+                    >
+                    <TranslatedText translationKey="common.send" />
+                  </ActionButton>
                 <p className="mt-4 text-[10px] leading-relaxed text-[hsl(var(--muted-foreground))]">
-                  {t("home.contactConsent")}{" "}
-                  <Link to="/privacy" className="border-b border-current">{t("home.privacyPolicyLink")}</Link>.
+                  <TranslatedText translationKey="home.contactConsent" />{" "}
+                  <Link to="/privacy" className="border-b border-current"><TranslatedText translationKey="home.privacyPolicyLink" /></Link>.
                 </p>
                 </form>
               )}
@@ -449,40 +441,40 @@ function HomePage() {
 
 
         {showConsult && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-black/40" onClick={() => setShowConsult(false)}>
-            <div className="bg-white max-w-[520px] w-full p-8 lg:p-10 border border-[hsl(var(--border))]" onClick={(e) => e.stopPropagation()}>
-              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3">{t("home.consultationEyebrow")}</p>
-              <h3 className="font-display text-2xl font-light mb-5">{t("home.consultationHeading")}</h3>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center px-6 py-6 bg-black/40" onClick={() => setShowConsult(false)}>
+            <div className="bg-white max-w-[520px] max-h-[calc(100dvh-3rem)] overflow-y-auto w-full p-8 lg:p-10 border border-[hsl(var(--border))]" onClick={(e) => e.stopPropagation()}>
+              <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="home.consultationEyebrow" /></p>
+              <h3 className="font-display text-2xl font-light mb-5"><TranslatedText translationKey="home.consultationHeading" /></h3>
               <div className="border-y border-[hsl(var(--border))] py-4 mb-6 flex items-center justify-between">
-                <span className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]">{t("home.consultationTitle")}</span>
+                <span className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="home.consultationTitle" /></span>
                 <span className="font-display text-2xl">80 €</span>
               </div>
               <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-4">
-                {t("home.consultationDescription")}
+                <TranslatedText translationKey="home.consultationDescription" />
               </p>
               <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] mb-8">
-                {t("home.consultationPaymentNotice")}
+                <TranslatedText translationKey="home.consultationPaymentNotice" />
               </p>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <a href="https://t.me/PSY_Center" target="_blank" rel="noopener noreferrer" className="flex-1 bg-[hsl(var(--foreground))] text-white px-6 py-3.5 text-center text-[10px] tracking-[0.25em] hover:opacity-90 transition-opacity">
-                    {t("home.consultationTelegram")}
-                  </a>
-                  <button
+                  <ActionButton asChild variant="primary" size="default" className="flex-1"><a href="https://t.me/PSY_Center" target="_blank" rel="noopener noreferrer" >
+                    <TranslatedText translationKey="home.consultationTelegram" />
+                  </a></ActionButton>
+                  <ActionButton variant="outline" size="default" className="flex-1"
                     type="button"
                     onClick={() => { setShowConsult(false); setTimeout(() => { const el = document.getElementById("contact"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100); }}
-                    className="flex-1 border border-[hsl(var(--border))] px-6 py-3.5 text-center text-[10px] tracking-[0.25em] hover:bg-[hsl(var(--secondary))] transition-colors"
+
                   >
-                    {t("home.consultationContactForm")}
-                  </button>
+                    <TranslatedText translationKey="home.consultationContactForm" />
+                  </ActionButton>
                 </div>
-                <button type="button" onClick={() => setShowConsult(false)} className="mt-4 w-full px-6 py-2 text-[10px] tracking-[0.25em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">
-                  {t("common.close")}
-                </button>
+                <ActionButton variant="ghost" size="default" className="mt-4 w-full" type="button" onClick={() => setShowConsult(false)} >
+                  <TranslatedText translationKey="common.close" />
+                </ActionButton>
                 <p className="mt-6 text-[10px] leading-relaxed text-center text-[hsl(var(--muted-foreground))]">
-                  {t("home.paymentConsent")}{" "}
-                  <Link to="/oferta" className="border-b border-current">{t("home.publicOfferLink")}</Link>{" "}
-                  {t("home.andConjunction")}{" "}
-                  <Link to="/privacy" className="border-b border-current">{t("home.privacyPolicyGenitiveLink")}</Link>.
+                  <TranslatedText translationKey="home.paymentConsent" />{" "}
+                  <Link to="/oferta" className="border-b border-current"><TranslatedText translationKey="home.publicOfferLink" /></Link>{" "}
+                  <TranslatedText translationKey="home.andConjunction" />{" "}
+                  <Link to="/privacy" className="border-b border-current"><TranslatedText translationKey="home.privacyPolicyGenitiveLink" /></Link>.
                 </p>
             </div>
           </div>
@@ -497,43 +489,43 @@ function HomePage() {
               onClick={(ev) => ev.stopPropagation()}
             >
               <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-7">
-                {t(openReview.tagKey)}
+                <TranslatedText translationKey={openReview.tagKey} />
               </p>
               <blockquote className="font-display text-[1.05rem] md:text-[1.15rem] font-light leading-[1.75] whitespace-pre-line">
-                {t(openReview.fullTextKey || openReview.textKey)}
+                <TranslatedText translationKey={openReview.fullTextKey || openReview.textKey} />
               </blockquote>
-              <button
+              <ActionButton variant="outline" size="default" className="mt-10"
                 type="button"
                 onClick={() => setOpenReview(null)}
-                className="mt-10 border border-[hsl(var(--border))] px-9 py-3 text-[10px] tracking-[0.25em] hover:bg-[hsl(var(--secondary))] transition-colors"
+
               >
-                {t("common.close")}
-              </button>
+                <TranslatedText translationKey="common.close" />
+              </ActionButton>
             </div>
           </div>
         )}
         {/* Footer */}
         <footer className="border-t border-[hsl(var(--border))] bg-[hsl(var(--secondary))]">
           <div className="mx-auto max-w-[1200px] px-6 py-10">
-            <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+            <div className="home-footer-content">
               <div>
                 <div className="font-script text-2xl">PSYcenter</div>
-                <p className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] mt-1">{t("home.brandTagline")}</p>
+                <p className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] mt-1"><TranslatedText translationKey="home.brandTagline" /></p>
               </div>
-              <nav className="flex flex-wrap justify-center gap-6">
+              <nav className="home-footer-nav">
                 {navLinks.map((l) => (
-                  <a key={t(l.label)} href={l.href} className="text-[10px] tracking-[0.18em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">
-                    {t(l.label)}
+                  <a key={l.label} href={l.href} className="text-[10px] tracking-[0.18em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">
+                    <TranslatedText translationKey={l.label} />
                   </a>
                 ))}
               </nav>
-            <div className="flex flex-col items-center gap-3 md:items-end">
+            <div className="flex flex-col items-center gap-3">
               <div className="flex flex-wrap justify-center gap-5">
-                <Link to="/oferta" className="text-[10px] tracking-[0.15em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">{t("home.publicOfferFooterLink")}</Link>
-                <Link to="/privacy" className="text-[10px] tracking-[0.15em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">{t("home.privacyFooterLink")}</Link>
+                <Link to="/oferta" className="text-[10px] tracking-[0.15em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="home.publicOfferFooterLink" /></Link>
+                <Link to="/privacy" className="text-[10px] tracking-[0.15em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="home.privacyFooterLink" /></Link>
               </div>
-              <p className="text-[11px] text-[hsl(var(--muted-foreground))]">© {new Date().getFullYear()}{t("home.copyrightAuthor")}</p>
-              <p className="text-[9px] leading-relaxed text-[hsl(var(--muted-foreground))]/70">{t("home.businessDetails")}</p>
+              <p className="text-[11px] text-[hsl(var(--muted-foreground))]">© {new Date().getFullYear()}<TranslatedText translationKey="home.copyrightAuthor" /></p>
+              <p className="text-[9px] leading-relaxed text-[hsl(var(--muted-foreground))]/70"><TranslatedText translationKey="home.businessDetails" /></p>
             </div>
             </div>
           </div>

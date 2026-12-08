@@ -171,3 +171,38 @@ text is preserved; unprovided translations still need author review.
 
 Run `npm run test:i18n --prefix apps/web` to check dictionary integrity, language
 normalization, fallback behavior, missing-key reporting and blocked browser storage.
+
+## Stable localized layout and shared actions
+
+Use `TranslatedText` for visible translated text whose size affects layout:
+
+```jsx
+<TranslatedText translationKey="home.heroDescription" />
+```
+
+It overlays the visible text and invisible, `aria-hidden` samples in one CSS grid
+cell. Both languages participate in sizing at the current width, so labels and
+paragraphs reserve enough space without fixed text heights or truncation. Each
+sample has an explicit language for correct wrapping; fallback text is marked
+Ukrainian. Use `t()` directly for metadata, input placeholders and accessible labels.
+Never use translated strings as React keys: use the stable translation key or ID.
+
+Use `ActionButton` for actions and button-like links. It wraps the existing UI Button
+and provides `outline`, `primary`, `link`, `ghost` and `filter` variants, plus
+`default`, `compact` and `icon` sizes. `loading` overlays a spinner without changing
+the label's space and disables a native button. Use `type="submit"` for forms;
+other native actions default to `type="button"`.
+
+```jsx
+<ActionButton onClick={openConsultation}>
+  <TranslatedText translationKey="home.bookConsultation" />
+</ActionButton>
+<ActionButton asChild variant="outline">
+  <Link to="/mental-panacea">
+    <TranslatedText translationKey="home.learnAboutProgram" />
+  </Link>
+</ActionButton>
+```
+
+Keep normal navigation, article cards and inline legal references as links. `asChild`
+preserves the Link/anchor element instead of nesting a button inside a link.

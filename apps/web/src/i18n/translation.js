@@ -38,3 +38,11 @@ export function createTranslator(language, { warn = import.meta.env?.DEV === tru
     return typeof entry?.[DEFAULT_LANGUAGE] === 'string' ? entry[DEFAULT_LANGUAGE] : String(key);
   };
 }
+
+/** All available label samples used by CSS to reserve language-independent space. */
+export function getTranslationVariants(key) {
+  const [group, name, extra] = String(key ?? '').split('.');
+  const entry = extra === undefined && Object.hasOwn(translations, group)
+    && Object.hasOwn(translations[group], name) ? translations[group][name] : undefined;
+  return entry ? [...new Set([entry.uk, entry.ru ?? entry.uk])] : [];
+}

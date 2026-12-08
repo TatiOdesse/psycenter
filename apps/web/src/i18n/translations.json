@@ -51,6 +51,10 @@
     "therapyBrand": {
       "uk": "PSY.THERAPY",
       "ru": "PSY.THERAPY"
+    },
+    "primaryNavigation": {
+      "uk": "Основна навігація",
+      "ru": "Основная навигация"
     }
   },
   "practicumCatalog": {
