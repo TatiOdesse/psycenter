@@ -369,3 +369,14 @@ html {
   .mobile-navigation__icon > span,
   .mobile-navigation__dropdown { transition: none; }
 }
+
+.site-top-bar {
+  border-block-end: 1px solid hsl(var(--border));
+  padding: 0.5rem 1rem;
+  background: white;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.625rem;
+  line-height: 1.5;
+  letter-spacing: 0.25em;
+  text-align: center;
+}

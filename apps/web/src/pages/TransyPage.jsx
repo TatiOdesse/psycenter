@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SiteLogo from '@/components/SiteLogo';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from '@/i18n/useTranslation';
 import TranslatedText from '@/components/TranslatedText';
@@ -16,10 +17,10 @@ function TransyPage() {
         <meta name="description" content={t("trances.metaDescription")} />
       </Helmet>
       <div className="min-h-screen bg-white text-[hsl(var(--foreground))]">
-        <div className="border-b border-[hsl(var(--border))] bg-white py-2 text-center text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="common.tagline" /></div>
+
         <header className="sticky top-0 z-50 border-b border-[hsl(var(--border))] bg-white/95 backdrop-blur">
           <div className="mx-auto max-w-[1200px] px-6 py-5 flex items-center justify-between">
-            <Link to="/" className="font-script text-2xl">PSYcenter</Link>
+            <SiteLogo className="text-2xl" />
             <nav className="hidden items-center gap-6 lg:flex">
               <a href="#free" className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="trances.link" /></a>
               <a href="#list" className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors"><TranslatedText translationKey="trances.link2" /></a>

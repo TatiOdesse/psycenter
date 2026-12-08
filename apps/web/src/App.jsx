@@ -1,5 +1,6 @@
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from '@/components/ScrollToTop';
+import SiteTopBar from '@/components/SiteTopBar';
 import HomePage from '@/pages/HomePage';
 import MentalPanaceaPage from '@/pages/MentalPanaceaPage';
 import PraktykumPage from '@/pages/PraktykumPage';
@@ -14,6 +15,7 @@ function App() {
     return (
         <Router>
             <ScrollToTop />
+            <SiteTopBar />
             <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/mental-panacea" element={<MentalPanaceaPage />} />

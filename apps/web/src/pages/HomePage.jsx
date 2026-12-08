@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SiteLogo from '@/components/SiteLogo';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from '@/i18n/useTranslation';
 import TranslatedText from '@/components/TranslatedText';
@@ -138,16 +139,11 @@ function HomePage() {
 
       <div className="min-h-screen bg-white text-[hsl(var(--foreground))]">
 
-        {/* Top Bar */}
-        <div className="border-b border-[hsl(var(--border))] bg-white py-2 text-center text-[10px] tracking-[0.25em] text-[hsl(var(--muted-foreground))]">
-          <TranslatedText translationKey="common.tagline" />
-        </div>
-
         {/* Header */}
         <header className="sticky top-0 z-50 border-b border-[hsl(var(--border))] bg-white/95 backdrop-blur">
           <div className="home-header-inner">
             <div className="home-header-brand">
-              <div className="font-script text-3xl leading-none text-[hsl(var(--foreground))]">PSYcenter</div>
+              <SiteLogo className="block text-3xl leading-none text-[hsl(var(--foreground))]" />
               <div className="mt-0.5 text-[8px] tracking-[0.3em] text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="home.brandTagline" /></div>
             </div>
             <nav className="home-header-links" aria-label={t('common.primaryNavigation')}>
@@ -511,7 +507,7 @@ function HomePage() {
           <div className="mx-auto max-w-[1200px] px-6 py-10">
             <div className="home-footer-content">
               <div>
-                <div className="font-script text-2xl">PSYcenter</div>
+                <SiteLogo className="block text-2xl" />
                 <p className="text-[10px] tracking-[0.2em] text-[hsl(var(--muted-foreground))] mt-1"><TranslatedText translationKey="home.brandTagline" /></p>
               </div>
               <nav className="home-footer-nav">

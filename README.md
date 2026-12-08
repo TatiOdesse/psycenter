@@ -206,3 +206,10 @@ other native actions default to `type="button"`.
 
 Keep normal navigation, article cards and inline legal references as links. `asChild`
 preserves the Link/anchor element instead of nesting a button inside a link.
+
+## Shared branding
+
+`SiteTopBar` is mounted once in `App.jsx`, above all routes. Do not duplicate the
+strip inside individual pages. `SiteLogo` is the shared branded link to `/`; pass
+`className` to retain the header or footer typography. Both components use the
+existing router and translation provider, so navigation preserves the language.
