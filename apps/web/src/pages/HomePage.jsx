@@ -5,6 +5,7 @@ import { useTranslation } from '@/i18n/useTranslation';
 import TranslatedText from '@/components/TranslatedText';
 import ActionButton from '@/components/ActionButton';
 import LanguageSwitch from '@/components/LanguageSwitch';
+import MobileNavigation from '@/components/MobileNavigation';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbaseClient';
@@ -157,6 +158,7 @@ function HomePage() {
               ))}
             </nav>
             <div className="home-header-actions">
+              <MobileNavigation links={navLinks} />
               <LanguageSwitch />
               <ActionButton asChild variant="outline" size="compact">
                 <Link to="/praktykum"><TranslatedText translationKey="common.getAccess" /></Link>
