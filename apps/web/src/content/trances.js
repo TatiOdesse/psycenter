@@ -1,6 +1,6 @@
 export const TRANSY = [
-  { t: 'Транс на зниження тривоги', d: 'Коли всередині не вимикається напруга і думки крутяться по колу.', s: 'soon' },
-  { t: 'Транс на сон', d: 'Для вечора, коли тіло втомлене, а голова не дає заснути.', s: 'soon' },
-  { t: 'Транс на відновлення ресурсу', d: 'Коли сил немає ні на що, і це триває довго.', s: 'soon' },
-  { t: 'Транс на роботу з тілесним симптомом', d: 'Увага переходить від аналізу до спостереження тіла.', s: 'soon' },
+  { t: "tranceCatalog.anxietyTitle", d: "tranceCatalog.anxietyDescription", s: 'soon' },
+  { t: "tranceCatalog.sleepTitle", d: "tranceCatalog.sleepDescription", s: 'soon' },
+  { t: "tranceCatalog.recoveryTitle", d: "tranceCatalog.recoveryDescription", s: 'soon' },
+  { t: "tranceCatalog.bodySymptomTitle", d: "tranceCatalog.bodySymptomDescription", s: 'soon' },
 ];

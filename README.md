@@ -6,7 +6,8 @@ clinical psychologist and hypnotherapist (psychology, psychotherapy, education).
 Live site: https://lightsteelblue-skunk-822046.hostingersite.com
 
 The site is a single-page React application with Ukrainian and Russian versions
-(language is switched in the UI and stored in `localStorage` under the key `psy_lang`).
+(language is switched globally and stored in `localStorage` under the key `psy_lang`;
+locale codes are `uk` and `ru`, with legacy `ua` values supported).
 Pages: home, Mental Panacea course, practicum, hypnotic trances, about, public offer,
 privacy policy and two articles.
 
@@ -106,8 +107,8 @@ ECOMMERCE_META_PIXEL_ID=
   the project to build as-is, but it is not part of the website's own functionality.
 - The PocketBase binary and `pb_data` are not committed, so the backend needs to be
   initialised locally before the forms can be tested end to end.
-- Page content is bilingual and hard-coded in the components (Ukrainian source strings
-  with Russian translations next to them), there is no i18n library.
+- Texts live in a single `src/i18n/translations.json` dictionary. Missing Russian
+  translations are explicitly `null` and fall back to Ukrainian; localization is incomplete.
 
 ## Local PocketBase
 
@@ -140,3 +141,33 @@ The local setup does not change application forms or the shared database schema.
 The existing email-only subscription/name requirement and contact message field
 mismatch remain pending a comparison with the hosted schema. Local startup and
 API connectivity do not mean these existing form issues are fixed.
+
+## Translations
+
+All website translations are stored in `apps/web/src/i18n/translations.json`:
+
+```json
+{
+  "home": {
+    "bookConsultation": {
+      "uk": "Записатися на консультацію",
+      "ru": "Записаться на консультацию"
+    }
+  }
+}
+```
+
+Use stable `component.key` identifiers; keep keys unchanged when editing text.
+`TranslationProvider` owns the current language, browser persistence and document
+language. Components call `useTranslation()` and render `t('home.bookConsultation')`;
+`setLanguage('uk' | 'ru')` and `toggleLanguage()` update every consumer.
+The shared `LanguageSwitch` is present on every page. Existing saved `ua` preferences
+are normalized to `uk`; no URL changes or external translation requests are involved.
+
+A missing Russian value is `null`, not an empty string. It falls back to `uk` and
+warns once per key in development. Unknown keys are displayed visibly and warned
+about in development, rather than silently dropping content. Existing translation
+text is preserved; unprovided translations still need author review.
+
+Run `npm run test:i18n --prefix apps/web` to check dictionary integrity, language
+normalization, fallback behavior, missing-key reporting and blocked browser storage.
