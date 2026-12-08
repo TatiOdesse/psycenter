@@ -30,8 +30,9 @@ so some folders under `apps/web/plugins` (`visual-editor`, `site-pages`,
 ├── apps
 │   ├── web                  # React front-end (Vite)
 │   │   ├── src
-│   │   │   ├── App.jsx      # routes + all sub-pages
-│   │   │   ├── pages/LandingPage.jsx   # home page
+│   │   │   ├── App.jsx      # routes + page imports
+│   │   │   ├── pages/       # HomePage + separate route pages
+│   │   │   ├── content/     # product, practicum and trance catalogs
 │   │   │   ├── components/ui           # shadcn/ui components
 │   │   │   ├── contexts, hooks, lib, api
 │   │   ├── plugins          # Hostinger Horizons platform plugins
@@ -99,7 +100,7 @@ ECOMMERCE_META_PIXEL_ID=
 
 ## Known limitations
 
-- Photographs and some assets are embedded directly in `LandingPage.jsx` as base64
+- Photographs and some assets are embedded in `HomePage.jsx` and `content/products.js` as base64
   `data:` URLs, which makes that file large.
 - `apps/web/plugins` contains editor tooling of the hosting platform. It is required for
   the project to build as-is, but it is not part of the website's own functionality.
