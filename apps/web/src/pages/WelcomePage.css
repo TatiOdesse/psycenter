@@ -1,0 +1,32 @@
+.welcome-page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 100svh;
+  overflow: hidden;
+  padding: 3rem 1.5rem;
+  background: radial-gradient(ellipse at 12% 15%, #f6e8cd90, transparent 48%), radial-gradient(ellipse at 92% 85%, #f2dce28c, transparent 48%), #fbf8f3;
+  color: #594747;
+}
+.welcome-card { position: relative; z-index: 1; inline-size: 100%; max-inline-size: 58rem; text-align: center; animation: welcome-arrive 900ms ease both; }
+.welcome-sun { display: grid; place-items: center; inline-size: 4.5rem; block-size: 4.5rem; margin: 0 auto 1.5rem; border: 1px solid #b994632e; border-radius: 50%; color: #b99463; }
+.welcome-sun svg { inline-size: 2rem; block-size: 2rem; stroke-width: 1; }
+.welcome-eyebrow { margin-block-end: 2.5rem; font-size: 0.5625rem; letter-spacing: 0.28em; text-transform: uppercase; color: #9c8680; }
+.welcome-message { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.7rem, 3.8vw, 3.1rem); line-height: 1.3; font-weight: 300; letter-spacing: -0.015em; }
+.welcome-line { display: grid; grid-template-columns: minmax(0, 1fr); }
+.welcome-line > span { grid-area: 1 / 1; min-inline-size: 0; }
+.welcome-line__space { visibility: hidden; }
+.welcome-line--3 { margin-block-start: 1.6rem; font-size: 0.75em; font-style: italic; color: #a88a86; }
+.welcome-line--4 { margin-block-start: 0.5rem; font-size: 1.14em; font-style: italic; color: #9f727a; }
+.welcome-cursor { display: inline-block; inline-size: 1px; block-size: 0.8em; margin-inline-start: 0.1em; background: #b69298; vertical-align: -0.05em; animation: welcome-blink 900ms steps(1) infinite; }
+.welcome-rule { display: flex; justify-content: center; margin: 2.5rem 0 2rem; }
+.welcome-rule > span { inline-size: 3rem; block-size: 1px; background: #b9946359; }
+.welcome-page .welcome-enter { gap: 1rem; min-inline-size: 11rem; border-color: #bfa49c; border-radius: 999px; background: #ffffff70; color: #765c5b; letter-spacing: 0.15em; }
+.welcome-page .welcome-enter:hover { background: #765c5b; border-color: #765c5b; color: #fffaf6; }
+.welcome-orbit { position: absolute; pointer-events: none; inline-size: 32rem; block-size: 32rem; border: 1px solid #b9946317; border-radius: 50%; }
+.welcome-orbit--one { inset-inline-start: -19rem; inset-block-start: -14rem; }
+.welcome-orbit--two { inset-inline-end: -20rem; inset-block-end: -16rem; }
+@keyframes welcome-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes welcome-blink { 50% { opacity: 0; } }
+@media (min-width: 768px) { .welcome-page { padding: 4rem 2rem; } .welcome-eyebrow { margin-block-end: 3rem; } }
+@media (prefers-reduced-motion: reduce) { .welcome-card, .welcome-cursor { animation: none; } }

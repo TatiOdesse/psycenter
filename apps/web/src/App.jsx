@@ -1,5 +1,6 @@
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from '@/components/ScrollToTop';
+import TemporaryWelcomeGate from '@/components/TemporaryWelcomeGate';
 import SiteTopBar from '@/components/SiteTopBar';
 import HomePage from '@/pages/HomePage';
 import MentalPanaceaPage from '@/pages/MentalPanaceaPage';
@@ -14,6 +15,7 @@ import ArticleLovePage from '@/pages/ArticleLovePage';
 function App() {
     return (
         <Router>
+          <TemporaryWelcomeGate>
             <ScrollToTop />
             <SiteTopBar />
             <Routes>
@@ -28,6 +30,7 @@ function App() {
                 <Route path="/hto-ty" element={<ArticleWhoPage />} />
                 <Route path="*" element={<HomePage />} />
             </Routes>
+          </TemporaryWelcomeGate>
         </Router>
     );
 }
