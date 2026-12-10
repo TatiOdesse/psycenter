@@ -80,7 +80,7 @@ const services = [
 ];
 
 const posts = [
-  { img: IMG_POST1, title: "home.anxietyArticleTitle", excerpt: "home.anxietyArticleExcerpt", href: null },
+  { img: IMG_POST1, title: "home.changeArticleTitle", excerpt: "home.changeArticleExcerpt", href: '/berezhno' },
   { img: IMG_POST2, title: "home.loveArticleTitle", excerpt: "home.loveArticleExcerpt", href: '/lyubov' },
   { img: IMG_SELFCARE, title: "home.identityArticleTitle", excerpt: "home.identityArticleExcerpt", href: '/hto-ty' },
 ];

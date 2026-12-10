@@ -47,6 +47,12 @@ function PraktykumPage() {
               <span><TranslatedText translationKey="practicum.label2" /></span>
               <span className="text-[hsl(var(--foreground))]"><TranslatedText translationKey={PK_PRICE} /> <span className="text-[hsl(var(--muted-foreground))]">{PK_PRICE_EUR}</span></span>
             </div>
+            <div className="mt-8 mx-auto max-w-[620px] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-6 py-5">
+              <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="practicum.comingSoonNotice" /></p>
+              <div className="mt-4">
+                <ActionButton asChild variant="outline" size="compact"><Link to="/#contact"><TranslatedText translationKey="common.leaveRequest" /></Link></ActionButton>
+              </div>
+            </div>
             <div className="mt-8">
               <ActionButton asChild variant="outline" size="default"><Link to="/praktykum#catalog"><TranslatedText translationKey="practicum.link2" /></Link></ActionButton>
             </div>

@@ -31,6 +31,12 @@ function TransyPage() {
             <h1 className="font-display text-[clamp(2.4rem,5.5vw,4rem)] font-light leading-[1.1] tracking-tight"><TranslatedText translationKey="trances.heading" /><br/><em><TranslatedText translationKey="trances.emphasis" /></em>
             </h1>
             <p className="mt-6 text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[620px] mx-auto"><TranslatedText translationKey="trances.paragraph" /></p>
+            <div className="mt-8 mx-auto max-w-[620px] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-6 py-5">
+              <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))]"><TranslatedText translationKey="trances.comingSoonNotice" /></p>
+              <div className="mt-4">
+                <ActionButton asChild variant="outline" size="compact"><Link to="/#contact"><TranslatedText translationKey="common.leaveRequest" /></Link></ActionButton>
+              </div>
+            </div>
             <div className="collection-actions mt-8">
               <ActionButton asChild variant="outline" size="default"><a href="#free" ><TranslatedText translationKey="trances.link" /></a></ActionButton>
               <ActionButton asChild variant="link"><Link to="/transy#list"><TranslatedText translationKey="trances.viewCollection" /></Link></ActionButton>
