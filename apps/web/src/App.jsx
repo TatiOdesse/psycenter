@@ -11,6 +11,7 @@ import OfertaPage from '@/pages/OfertaPage';
 import PrivacyPage from '@/pages/PrivacyPage';
 import ArticleWhoPage from '@/pages/ArticleWhoPage';
 import ArticleLovePage from '@/pages/ArticleLovePage';
+import ArticleChangePage from '@/pages/ArticleChangePage';
 
 function App() {
     return (
@@ -28,6 +29,7 @@ function App() {
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/lyubov" element={<ArticleLovePage />} />
                 <Route path="/hto-ty" element={<ArticleWhoPage />} />
+                <Route path="/berezhno" element={<ArticleChangePage />} />
                 <Route path="*" element={<HomePage />} />
             </Routes>
           </TemporaryWelcomeGate>
