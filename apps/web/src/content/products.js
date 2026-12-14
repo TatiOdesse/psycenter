@@ -8,7 +8,5 @@ const IMG_CONSULT = 'data:image/webp;base64,UklGRsJAAABXRUJQVlA4ILZAAACQIQKdASru
 
 export const products = [
     { img: IMG_PROD2, title: 'products.mentalPanaceaTitle', price: "products.mentalPanaceaAvailability", href: '/mental-panacea' },
-  { img: IMG_PROD1, title: "products.practicumTitle", price: "products.practicumPrice", href: '/praktykum' },
-  { img: IMG_TRANSY, title: "products.trancesTitle", price: "products.trancesAvailability", href: '/transy' },
   { img: IMG_CONSULT, title: "products.consultationTitle", price: 'products.consultationPrice', consult: true, href: '#contact' },
 ];
