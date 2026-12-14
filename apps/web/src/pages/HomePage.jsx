@@ -207,7 +207,7 @@ function HomePage() {
               <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="home.servicesEyebrow" /></p>
               <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-light"><TranslatedText translationKey="home.servicesHeading" /></h2>
             </div>
-            <div className="grid gap-8 sm:grid-cols-3">
+            <div className="grid gap-8 sm:grid-cols-2 mx-auto max-w-[780px]">
               {products.map((p) => (
                 <a key={p.title} href={p.href} onClick={p.consult ? ((e) => { e.preventDefault(); setShowConsult(true); }) : undefined} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined} className={"group block cursor-pointer " + (p.consult ? "sm:col-start-2" : "")}>
                   <div className="overflow-hidden aspect-square">
