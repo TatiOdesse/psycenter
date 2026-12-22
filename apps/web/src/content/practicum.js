@@ -55,5 +55,4 @@ export const PK_STRUCTURE = [
   "practicumCatalog.structureStep6",
   "practicumCatalog.structureStep7",
   "practicumCatalog.structureStep8",
-  "practicumCatalog.structureStep9",
 ];
