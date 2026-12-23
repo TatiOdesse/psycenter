@@ -117,7 +117,6 @@ function PraktykumPage() {
           <section id="structure" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--secondary))] py-20 lg:py-24">
             <div className="mx-auto max-w-[900px] px-6">
               <div className="text-center mb-12">
-                <p className="text-[10px] tracking-[0.3em] text-[hsl(var(--muted-foreground))] mb-3"><TranslatedText translationKey="practicum.paragraph5" /></p>
                 <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-light"><TranslatedText translationKey="practicum.sectionHeading2" /></h2>
               </div>
               <Accordion type="single" collapsible className="course-structure"

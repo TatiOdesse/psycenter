@@ -1,4 +1,4 @@
-import { navigationLinks as navLinks } from '@/content/navigation';
+import { footerLinks as navLinks } from '@/content/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import NavigationLink from '@/components/NavigationLink';
 import React, { useState } from 'react';
