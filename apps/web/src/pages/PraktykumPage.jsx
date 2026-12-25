@@ -11,7 +11,9 @@ import { PK_CATS, PK_PRICE, PK_PRICE_EUR, PK_BUY, PRAKTYKUMY, PK_STRUCTURE } fro
 
 function PraktykumPage() {
   const { hash } = useLocation();
-  const isCatalogView = hash === '#catalog';
+  // Каталог скрыт до тех пор, пока не появятся настоящие названия мини-курсов.
+  // Чтобы вернуть его, замените false на: hash === '#catalog'
+  const isCatalogView = false;
   const { t } = useTranslation();
   const [cat, setCat] = React.useState('all');
   const [structureOpen, setStructureOpen] = React.useState(() =>
@@ -52,9 +54,6 @@ function PraktykumPage() {
               <div className="mt-4">
                 <ActionButton asChild variant="outline" size="compact"><Link to="/#contact"><TranslatedText translationKey="common.leaveRequest" /></Link></ActionButton>
               </div>
-            </div>
-            <div className="mt-8">
-              <ActionButton asChild variant="outline" size="default"><Link to="/praktykum#catalog"><TranslatedText translationKey="practicum.link2" /></Link></ActionButton>
             </div>
           </section>
         )}
