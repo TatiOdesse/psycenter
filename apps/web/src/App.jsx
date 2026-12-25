@@ -1,6 +1,5 @@
-import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import { Route, Routes, BrowserRouter as Router, useNavigate } from 'react-router-dom';
 import ScrollToTop from '@/components/ScrollToTop';
-import TemporaryWelcomeGate from '@/components/TemporaryWelcomeGate';
 import HomePage from '@/pages/HomePage';
 import MentalPanaceaPage from '@/pages/MentalPanaceaPage';
 import PraktykumPage from '@/pages/PraktykumPage';
@@ -11,11 +10,17 @@ import PrivacyPage from '@/pages/PrivacyPage';
 import ArticleWhoPage from '@/pages/ArticleWhoPage';
 import ArticleLovePage from '@/pages/ArticleLovePage';
 import ArticleChangePage from '@/pages/ArticleChangePage';
+import WelcomePage from '@/pages/WelcomePage';
+
+// Персональная страница-пожелание. Не вход на сайт, открывается только по адресу /welcome.
+function Welcome() {
+    const navigate = useNavigate();
+    return <WelcomePage onEnter={() => navigate('/', { replace: true })} />;
+}
 
 function App() {
     return (
         <Router>
-          <TemporaryWelcomeGate>
             <ScrollToTop />
             <Routes>
                 <Route path="/" element={<HomePage />} />
@@ -28,9 +33,9 @@ function App() {
                 <Route path="/lyubov" element={<ArticleLovePage />} />
                 <Route path="/hto-ty" element={<ArticleWhoPage />} />
                 <Route path="/berezhno" element={<ArticleChangePage />} />
+                <Route path="/welcome" element={<Welcome />} />
                 <Route path="*" element={<HomePage />} />
             </Routes>
-          </TemporaryWelcomeGate>
         </Router>
     );
 }
